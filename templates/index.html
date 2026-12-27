@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daymark — Tasks</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/" aria-label="Daymark home"><span class="brand-mark">d</span> daymark</a><span class="today" id="today"></span></header>
+    <section class="intro">
+      <p class="eyebrow">YOUR SPACE, YOUR PACE</p>
+      <h1>Make room for<br><em>what matters.</em></h1>
+      <p class="subtitle">A little clarity goes a long way. What’s on your mind today?</p>
+    </section>
+    <section class="task-panel" aria-label="Task list">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Add a task</label>
+        <input id="task-input" name="title" maxlength="120" placeholder="Add something to your list…" autocomplete="off" required>
+        <button type="submit" aria-label="Add task">Add <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="list-heading"><h2>Today’s list</h2><span id="task-count">0 tasks</span></div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">A fresh start. Add your first task above.</p>
+      <p id="error-message" class="error-message" role="alert"></p>
+    </section>
+    <footer>Small steps still move you forward.</footer>
+  </main>
+</body>
+</html>
