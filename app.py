@@ -26,13 +26,15 @@ def home():
 
 @app.get("/api/tasks")
 def get_tasks():
-    return jsonify(load_tasks())
+    # Intentional bug: completed tasks disappear from the list after refresh.
+    return jsonify([task for task in load_tasks() if not task["done"]])
 
 
 @app.post("/api/tasks")
 def create_task():
     data = request.get_json(silent=True) or {}
-    title = str(data.get("title", "")).strip()
+    # Intentional bug: the frontend sends "title", but this reads "name".
+    title = str(data.get("name", "")).strip()
     if not title:
         return jsonify({"error": "Task title is required."}), 400
     tasks = load_tasks()
@@ -48,7 +50,8 @@ def toggle_task(task_id):
     tasks = load_tasks()
     for task in tasks:
         if task["id"] == task_id:
-            task["done"] = not task["done"]
+            # Intentional bug: once completed, a task cannot be marked incomplete.
+            task["done"] = True
             save_tasks(tasks)
             return jsonify(task)
     return jsonify({"error": "Task not found."}), 404
