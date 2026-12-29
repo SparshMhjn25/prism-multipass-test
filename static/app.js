@@ -54,7 +54,8 @@ function render(tasks) {
 }
 
 async function refresh() {
-  render(await api('/api/tasks'));
+  // Intentional bug: this requests a route the server does not provide.
+  render(await api('/api/task-list'));
 }
 
 async function run(action) {
